@@ -1,7 +1,24 @@
-﻿# BL Video Forge 1.1.0
+# BL Video Forge 1.1.0
 [Русский](README.ru.md) • Windows x64, .NET Framework 4.8
 
 Choose a frame in mpv or supply a cover image. Write a verified copy, trim a clip or normalize a problematic container. Files stay local. The English/Russian selector saves your choice next to the executable. Russian is the default. External tool diagnostics can use their own language.
+
+[Download for Windows x64](https://github.com/parsec71/BL-Video-Forge/releases/tag/v1.1.0) · [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) · [MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES)
+
+## Prepare a video library
+
+1. Download **portable** to try the app in a writable folder or **setup** for a per-user installation with an optional Explorer command. Check the ZIP against SHA256SUMS. Installation on a clean Windows system has not been verified.
+2. Configure the three external executables below. Start with a copy of a short video. Choose a representative frame or a separate photo as the cover. Click START without Shift and check the new file in a player.
+3. To keep a scene, set the start and end points and check the cut and audio. For a collection, try a small folder first. Subfolders are included automatically.
+
+### Required media tools
+
+Use Windows x64 builds. The runtime linked above is also required. Version numbers on download pages change. No specific current media build is certified for this release.
+
+| Tool | Purpose | Where to get it |
+|---|---|---|
+| ffmpeg.exe + ffprobe.exe | Write media and inspect streams before and after processing | [FFmpeg downloads](https://ffmpeg.org/download.html) lists Windows builds by [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) and [BtbN](https://github.com/BtbN/FFmpeg-Builds/releases). Choose one complete build with both executables. |
+| mpv.exe | Preview playback and select frames | [Windows installation](https://mpv.io/installation/) · [Upstream releases](https://github.com/mpv-player/mpv/releases). Use the Windows section for binaries. |
 
 ![Frame selection on synthetic video](ui-en.png)
 
