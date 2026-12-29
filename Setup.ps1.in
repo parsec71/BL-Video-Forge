@@ -1,0 +1,34 @@
+﻿param([ValidateSet('Install','Remove','Menu','RemoveMenu')]$Action='Install',[string]$Destination="$env:LOCALAPPDATA\Programs\BL Video Forge 1.1",[ValidateSet('ru','en')]$Language='ru',[switch]$DryRun)
+$ErrorActionPreference='Stop'
+if(![Environment]::Is64BitProcess){throw 'x64 PowerShell'}
+$Destination=[IO.Path]::GetFullPath($Destination)
+if($Destination -notmatch '^[A-Za-z]:\\.+'){throw 'Local folder / Локальная папка'}
+for($p=[IO.DirectoryInfo]::new($Destination);$p;$p=$p.Parent){if($p.Exists -and ($p.Attributes -band 1024)){throw $p.FullName}}
+$items=(ConvertFrom-Json '@MANIFEST@').psobject.Properties
+function ConfirmFiles($dir){
+ foreach($item in $items){
+ $path=Join-Path $dir $item.Name
+ if(((Get-Item -LiteralPath $path -Force).Attributes -band 1024) -or (Get-FileHash -LiteralPath $path).Hash -ne $item.Value){throw "SHA256 $path"}
+ }}
+"$Action • $Destination"
+if($Action -eq 'Install'){
+ ConfirmFiles "$PSScriptRoot\App"
+ if(Test-Path -LiteralPath $Destination){throw 'Choose an unused folder / Выберите новую папку'}
+ if($DryRun){return}
+ [IO.Directory]::CreateDirectory($Destination)|Out-Null
+ foreach($item in $items){[IO.File]::Copy("$PSScriptRoot\App\$($item.Name)","$Destination\$($item.Name)",$false)}
+ ConfirmFiles $Destination
+ Set-Content -LiteralPath "$Destination\BLVideoForge.settings.ini" -Value "Language=$Language" -Encoding ASCII
+ return
+}
+ConfirmFiles $Destination
+if($Action -match 'Menu$'){
+ & "$Destination\Menu.ps1" -Language $Language -Remove:($Action -eq 'RemoveMenu') -DryRun:$DryRun
+ return
+}
+foreach($ext in 'mp4','mov','mkv','m4v'){
+ $key=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("Software\Classes\SystemFileAssociations\.$ext\shell\BLVideoForge\command")
+ if($key -and $key.GetValue('') -eq ('"'+$Destination+'\BLVideoForge.exe" "%1"')){throw 'RemoveMenu'}}
+if($DryRun){return}
+foreach($item in $items){[IO.File]::Delete("$Destination\$($item.Name)")}
+'Settings retained / Настройки сохранены'

@@ -1,0 +1,9 @@
+﻿BL Video Forge 1.1.0
+The MIT license covers the original application and artwork by Arnauld Anastasis (Black Lotus). The historical BL Video Forge 1.0.2 freeware distribution remains under its original terms.
+
+External runtimes and applications are not redistributed in these archives.
+* Microsoft .NET Framework 4.8 is a Windows runtime provided by Microsoft. https://dotnet.microsoft.com/download/dotnet-framework/net48
+* Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3 is a build-only NuGet dependency (PrivateAssets=all). See https://www.nuget.org/packages/Microsoft.NETFramework.ReferenceAssemblies.net48/1.0.3
+* FFmpeg and ffprobe are standalone command-line processes. Licensing depends on the build, typically LGPL 2.1+ or GPL 2+ with optional GPL components. Nonfree builds can have further restrictions. https://ffmpeg.org/legal.html
+* mpv is an external player controlled via local IPC. GPL 2+ or LGPL 2.1+ depending on build and components. https://github.com/mpv-player/mpv/blob/master/Copyright
+Obtain binaries, notices and corresponding source where applicable from the selected distributors. Adding binaries to these packages requires a separate review of their exact licenses, codecs and source distribution obligations. The application's MIT license does not grant rights to any of these projects or the user's media.

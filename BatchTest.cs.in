@@ -1,0 +1,25 @@
+﻿using System;
+using System.IO;
+using System.Windows.Forms;
+using System.Reflection;
+using System.Linq;
+class BatchTest{
+ static object Field(object f,string s){return f.GetType().GetField(s,BindingFlags.NonPublic|BindingFlags.Instance).GetValue(f);}
+ [STAThread] static int Main(){
+ var a=Assembly.LoadFrom("BLVideoForge.exe");var d=Path.GetFullPath("BatchDemo");var timer=new Timer{Interval=400};int step=0,n=0;
+ timer.Tick+=(o,e)=>{
+ if(++n>90)Environment.Exit(4);
+ var f=Application.OpenForms.Cast<Form>().FirstOrDefault(x=>x.GetType().Name=="MainForm");if(f==null)return;
+ var b=(Button)Field(f,"_startButton");var lang=(ComboBox)Field(f,"_languageCombo");
+ if(step==0){lang.SelectedIndex=0;Console.WriteLine(b.Text);lang.SelectedIndex=1;Console.WriteLine(b.Text);
+ if(!b.Text.Contains("COPY"))Environment.Exit(5);
+ var data=new DataObject(DataFormats.FileDrop,new string[]{d});
+ var ev=new DragEventArgs(data,1,1,1,DragDropEffects.Copy,DragDropEffects.None);
+ typeof(Control).GetMethod("OnDragDrop",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(f,new object[]{ev});
+ step++;return;}
+ if(!b.Enabled)return;
+ int count=Directory.GetFiles(d,"*.mp4",SearchOption.AllDirectories).Length;
+ if(step==1||step==2){Console.WriteLine("Files before pass "+step+": "+count);if(step==2&&count!=2)Environment.Exit(6);step++;b.PerformClick();return;}
+ Console.WriteLine("Files after two passes: "+count);if(count!=3)Environment.Exit(7);timer.Stop();f.Close();step=4;};
+ Application.Idle+=(o,e)=>{if(step<4&&!timer.Enabled)timer.Start();};a.EntryPoint.Invoke(null,new object[]{new string[0]});return step==4?0:1;
+ }} 

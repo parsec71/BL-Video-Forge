@@ -1,0 +1,35 @@
+﻿using System;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Diagnostics;
+using System.Drawing;
+using System.Runtime.InteropServices;
+class Qa{
+ delegate bool Callback(IntPtr h,IntPtr arg);
+ [DllImport("user32.dll")]static extern bool EnumChildWindows(IntPtr h,Callback c,IntPtr a);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern int SendMessage(IntPtr h,int msg,int n,StringBuilder str);
+ [DllImport("user32.dll")]static extern bool IsWindowEnabled(IntPtr h);
+ [DllImport("user32.dll")]static extern bool PostMessage(IntPtr h,int msg,IntPtr w,IntPtr l);
+ [DllImport("user32.dll")]static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);
+ static string Title(IntPtr h){var b=new StringBuilder(1024);SendMessage(h,13,b.Capacity,b);return b.ToString();}
+ static int Main(string[] a){
+ var file=Path.GetFullPath(a[0]);
+ var p=Process.Start(new ProcessStartInfo(Path.GetFullPath("BLVideoForge.exe"),"\""+file+"\""){UseShellExecute=false});
+ try{
+ var expected=Path.GetFileNameWithoutExtension(file)+(a.Length>2?"_slice*":"_normalized*");var count=Directory.GetFiles(Path.GetDirectoryName(file),expected).Length;bool clicked=false;
+ for(int i=0;i<100&&!p.HasExited;i++){
+ Thread.Sleep(250);p.Refresh();var h=p.MainWindowHandle;if(h==IntPtr.Zero)continue;
+ IntPtr button=IntPtr.Zero;bool loaded=false;
+ EnumChildWindows(h,(c,z)=>{var s=Title(c);if(s==file)loaded=true;if((a.Length>2&&((i==16&&s=="SET START")||(i==19&&s=="▶")||(i==29&&s=="❚❚")||(i==31&&s=="SET FINISH")||(i==34&&s.StartsWith("Accurate ("))))||(i==(a.Length>2?37:19)&&(s=="ВЫБРАТЬ ЭТОТ КАДР"||s=="SELECT THIS FRAME"))) PostMessage(c,245,IntPtr.Zero,IntPtr.Zero);
+ if(s.Contains("SAVE COPY")||s.Contains("СОХРАНИТЬ КОПИЮ"))button=c;
+ if((i==16||i==30||i==48)&&s.Length>0)Console.WriteLine(s.Substring(0,Math.Min(s.Length,80)));
+ return true;},IntPtr.Zero);
+ if(i>16&&loaded&&button!=IntPtr.Zero&&IsWindowEnabled(button)&&!clicked){
+ Console.WriteLine(Title(h)+" "+Title(button));
+ using(var b=new Bitmap(1100,870)){using(var g=Graphics.FromImage(b)){var dc=g.GetHdc();PrintWindow(h,dc,3);g.ReleaseHdc(dc);}using(var crop=b.Clone(new Rectangle(12,75,1020,382),b.PixelFormat))crop.Save(a[1]+".png");}
+ 
+ PostMessage(button,245,IntPtr.Zero,IntPtr.Zero);clicked=true;}
+ if(clicked&&Directory.GetFiles(Path.GetDirectoryName(file),Path.GetFileNameWithoutExtension(file)+(a.Length>2?"_slice*":"_normalized*")).Length>count&&IsWindowEnabled(button)){Console.WriteLine("PASS");return 0;}
+ }return 2;
+ }finally{if(!p.HasExited){p.CloseMainWindow();if(!p.WaitForExit(6000))Console.WriteLine("Check test PID "+p.Id);}}}}
