@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <data name="Main.Title" xml:space="preserve"><value>BL Video Forge</value></data>
+  <data name="Main.Language" xml:space="preserve"><value>Language:</value></data>
+  <data name="Main.SelectTarget" xml:space="preserve"><value>Select a file or folder to process:</value></data>
+  <data name="Main.Folder" xml:space="preserve"><value>Folder...</value></data>
+  <data name="Main.File" xml:space="preserve"><value>File...</value></data>
+  <data name="Main.FolderMode.Title" xml:space="preserve"><value> Folder: automatic frame selection </value></data>
+  <data name="Main.FolderMode.Percent" xml:space="preserve"><value>Frame position as a percentage of each video:</value></data>
+  <data name="Main.Compatibility.Title" xml:space="preserve"><value> Compatibility and external cover </value></data>
+  <data name="Main.Transcode" xml:space="preserve"><value>If remux fails, transcode to H.264/AAC MP4</value></data>
+  <data name="Main.ExternalCover" xml:space="preserve"><value>External cover...</value></data>
+  <data name="Main.Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Main.Cover.VideoFrame" xml:space="preserve"><value>Cover: frame from video</value></data>
+  <data name="Main.Cover.File" xml:space="preserve"><value>Cover: {0}</value></data>
+  <data name="Main.Start" xml:space="preserve"><value>START</value></data>
+  <data name="Main.Cancel" xml:space="preserve"><value>CANCEL</value></data>
+  <data name="Main.About" xml:space="preserve"><value>About...</value></data>
+  <data name="Main.Log" xml:space="preserve"><value>Log:</value></data>
+
+  <data name="Main.Status.Waiting" xml:space="preserve"><value>Status: waiting for selection...</value></data>
+  <data name="Main.Status.FolderSelected" xml:space="preserve"><value>Folder selected. A frame will be taken at the chosen percentage of each video.</value></data>
+  <data name="Main.Status.FileSelected" xml:space="preserve"><value>File selected. Waiting to load portable mpv...</value></data>
+  <data name="Main.Status.MediaLoading" xml:space="preserve"><value>File selected. Loading portable mpv...</value></data>
+  <data name="Main.Status.MediaReady" xml:space="preserve"><value>Video loaded. Find a frame, pause playback and select it.</value></data>
+  <data name="Main.Status.PreviewUnavailable" xml:space="preserve"><value>Portable mpv could not open the video.</value></data>
+  <data name="Main.Status.SelectingFrame" xml:space="preserve"><value>FFmpeg is checking the selected frame...</value></data>
+  <data name="Main.Status.FrameSelected" xml:space="preserve"><value>Frame selected. You can press START.</value></data>
+  <data name="Main.Status.Processing" xml:space="preserve"><value>Processing...</value></data>
+  <data name="Main.Status.Cancelling" xml:space="preserve"><value>Cancelling...</value></data>
+
+  <data name="Main.Progress.Waiting" xml:space="preserve"><value>Waiting to process</value></data>
+  <data name="Main.Progress.Value" xml:space="preserve"><value>{0} of {1} — {2}%</value></data>
+
+  <data name="Main.Player.Title" xml:space="preserve"><value> File: select a frame — portable mpv </value></data>
+  <data name="Main.Sound" xml:space="preserve"><value>Sound</value></data>
+  <data name="Main.PreviousFrame" xml:space="preserve"><value>◀ frame</value></data>
+  <data name="Main.NextFrame" xml:space="preserve"><value>frame ▶</value></data>
+  <data name="Main.ChooseFrame" xml:space="preserve"><value>SELECT THIS FRAME</value></data>
+  <data name="Main.Player.CoarseStepNone" xml:space="preserve"><value>Coarse step: —</value></data>
+  <data name="Main.Player.CoarseStep" xml:space="preserve"><value>Coarse step: {0:0} s</value></data>
+  <data name="Main.Player.SelectFile" xml:space="preserve"><value>Select a video file.</value></data>
+  <data name="Main.Player.Loading" xml:space="preserve"><value>Starting portable mpv...</value></data>
+  <data name="Main.Player.Ready" xml:space="preserve"><value>Ready — portable mpv</value></data>
+  <data name="Main.Player.Unavailable" xml:space="preserve"><value>Preview unavailable</value></data>
+  <data name="Main.Selected.None" xml:space="preserve"><value>No frame selected</value></data>
+  <data name="Main.Selected.Instruction" xml:space="preserve"><value>Pause at the desired position and click “Select this frame”.</value></data>
+  <data name="Main.Selected.Value" xml:space="preserve"><value>Selected: {0}</value></data>
+  <data name="Main.Selected.Verified" xml:space="preserve"><value>This is the FFmpeg verification JPEG. This frame will be embedded as the cover.</value></data>
+
+  <data name="Main.Slice.Title" xml:space="preserve"><value> Trim video (optional) </value></data>
+  <data name="Main.Slice.SetStart" xml:space="preserve"><value>SET START</value></data>
+  <data name="Main.Slice.SetEnd" xml:space="preserve"><value>SET FINISH</value></data>
+  <data name="Main.Slice.Fast" xml:space="preserve"><value>Fast (stream copy; boundary depends on keyframes)</value></data>
+  <data name="Main.Slice.Exact" xml:space="preserve"><value>Accurate (H.264/AAC transcode)</value></data>
+  <data name="Main.Slice.Clear" xml:space="preserve"><value>Clear points</value></data>
+  <data name="Main.Hint" xml:space="preserve"><value>← / → — frames    Shift+← / Shift+→ — coarse seek    Ctrl+Enter — select frame    Space — Play/Pause    Enter — Start    Esc — Cancel.</value></data>
+
+  <data name="Dialog.VideoFilter" xml:space="preserve"><value>Video and media containers|*.mp4;*.m4v;*.mkv;*.mov;*.avi;*.wmv;*.asf;*.flv;*.f4v;*.webm;*.mpeg;*.mpg;*.mpe;*.vob;*.ts;*.mts;*.m2ts;*.3gp;*.3g2;*.ogv;*.ogm;*.dv;*.mxf|All files (checked by ffprobe)|*.*</value></data>
+  <data name="Dialog.ImageFilter" xml:space="preserve"><value>Images|*.jpg;*.jpeg;*.png;*.webp;*.bmp|All files|*.*</value></data>
+
+  <data name="About.Title" xml:space="preserve"><value>About BL Video Forge</value></data>
+  <data name="About.Subtitle" xml:space="preserve"><value>Covers · Repair · Convert · Trim</value></data>
+  <data name="About.Author" xml:space="preserve"><value>Author and developer: {0}</value></data>
+  <data name="About.Version" xml:space="preserve"><value>Version {0}, {1}</value></data>
+  <data name="About.Copyright" xml:space="preserve"><value>© {0} {1}. MIT License.</value></data>
+  <data name="About.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="About.FeaturesHeading" xml:space="preserve"><value>FEATURES</value></data>
+  <data name="About.Feature1" xml:space="preserve"><value>Set a cover from a selected video frame or an external JPG, JPEG, PNG, WEBP or BMP image.</value></data>
+  <data name="About.Feature2" xml:space="preserve"><value>Use the embedded portable mpv player with frame stepping and precise timecodes.</value></data>
+  <data name="About.Feature3" xml:space="preserve"><value>Compatibility cascade: direct processing, lossless remux, then optional H.264/AAC transcode.</value></data>
+  <data name="About.Feature4" xml:space="preserve"><value>Compatible MP4 profile: libx264, yuv420p, CRF 19, medium preset, AAC 192 kbit/s and faststart.</value></data>
+  <data name="About.Feature5" xml:space="preserve"><value>Fast stream-copy trimming and accurate trimming with transcoding.</value></data>
+  <data name="About.Feature6" xml:space="preserve"><value>Recursive batch processing with progress, logs and failure reports.</value></data>
+  <data name="About.Feature7" xml:space="preserve"><value>Dynamic capability checks for the installed FFmpeg and ffprobe build.</value></data>
+  <data name="About.Feature8" xml:space="preserve"><value>Verify every result before replacing an original and clean all temporary files.</value></data>
+  <data name="About.Feature9" xml:space="preserve"><value>Keep normalized MOV/other containers and all trimmed clips as separate MP4 files.</value></data>
+  <data name="About.HotkeysHeading" xml:space="preserve"><value>HOTKEYS</value></data>
+  <data name="About.Hotkey1" xml:space="preserve"><value>← / →   Previous / next frame</value></data>
+  <data name="About.Hotkey2" xml:space="preserve"><value>Shift + ← / Shift + →   Coarse seek</value></data>
+  <data name="About.Hotkey3" xml:space="preserve"><value>Ctrl + Enter   Select current frame</value></data>
+  <data name="About.Hotkey4" xml:space="preserve"><value>Space   Play / pause</value></data>
+  <data name="About.Hotkey5" xml:space="preserve"><value>Enter   Start processing</value></data>
+  <data name="About.Hotkey6" xml:space="preserve"><value>Esc   Cancel the current operation</value></data>
+  <data name="About.ComponentsHeading" xml:space="preserve"><value>COMPONENTS</value></data>
+  <data name="About.ComponentsText" xml:space="preserve"><value>{0} uses FFmpeg, ffprobe and portable mpv. They are independent third-party projects distributed under their own licenses.</value></data>
+
+  <data name="Fatal.Title" xml:space="preserve"><value>BL Video Forge startup error</value></data>
+  <data name="Fatal.Body" xml:space="preserve"><value>BL Video Forge failed to start.&#13;&#10;&#13;&#10;{0}&#13;&#10;&#13;&#10;Details were written to:&#13;&#10;{1}</value></data>
+</root>

@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <data name="Main.Title" xml:space="preserve"><value>BL Video Forge</value></data>
+  <data name="Main.Language" xml:space="preserve"><value>Язык:</value></data>
+  <data name="Main.SelectTarget" xml:space="preserve"><value>Выберите объект для обработки:</value></data>
+  <data name="Main.Folder" xml:space="preserve"><value>Папка...</value></data>
+  <data name="Main.File" xml:space="preserve"><value>Файл...</value></data>
+  <data name="Main.FolderMode.Title" xml:space="preserve"><value> Папка: автоматический выбор кадра </value></data>
+  <data name="Main.FolderMode.Percent" xml:space="preserve"><value>Кадр в процентах от длительности каждого видео:</value></data>
+  <data name="Main.Compatibility.Title" xml:space="preserve"><value> Совместимость и внешняя обложка </value></data>
+  <data name="Main.Transcode" xml:space="preserve"><value>Если remux не помог — перекодировать в MP4 H.264/AAC</value></data>
+  <data name="Main.ExternalCover" xml:space="preserve"><value>Внешняя обложка...</value></data>
+  <data name="Main.Clear" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="Main.Cover.VideoFrame" xml:space="preserve"><value>Обложка: кадр из видео</value></data>
+  <data name="Main.Cover.File" xml:space="preserve"><value>Обложка: {0}</value></data>
+  <data name="Main.Start" xml:space="preserve"><value>СТАРТ</value></data>
+  <data name="Main.Cancel" xml:space="preserve"><value>ОТМЕНА</value></data>
+  <data name="Main.About" xml:space="preserve"><value>О программе...</value></data>
+  <data name="Main.Log" xml:space="preserve"><value>Журнал:</value></data>
+
+  <data name="Main.Status.Waiting" xml:space="preserve"><value>Статус: ожидание выбора...</value></data>
+  <data name="Main.Status.FolderSelected" xml:space="preserve"><value>Выбрана папка. Кадр будет взят по заданному проценту длительности.</value></data>
+  <data name="Main.Status.FileSelected" xml:space="preserve"><value>Выбран файл. Ожидание загрузки portable mpv...</value></data>
+  <data name="Main.Status.MediaLoading" xml:space="preserve"><value>Выбран файл. Загружаю portable mpv...</value></data>
+  <data name="Main.Status.MediaReady" xml:space="preserve"><value>Видео загружено. Найдите кадр, остановите воспроизведение и выберите его.</value></data>
+  <data name="Main.Status.PreviewUnavailable" xml:space="preserve"><value>Portable mpv не смог открыть видео.</value></data>
+  <data name="Main.Status.SelectingFrame" xml:space="preserve"><value>FFmpeg проверяет выбранный кадр...</value></data>
+  <data name="Main.Status.FrameSelected" xml:space="preserve"><value>Кадр выбран. Можно нажимать СТАРТ.</value></data>
+  <data name="Main.Status.Processing" xml:space="preserve"><value>Идёт обработка...</value></data>
+  <data name="Main.Status.Cancelling" xml:space="preserve"><value>Прерывание процесса...</value></data>
+
+  <data name="Main.Progress.Waiting" xml:space="preserve"><value>Ожидание обработки</value></data>
+  <data name="Main.Progress.Value" xml:space="preserve"><value>{0} из {1} — {2} %</value></data>
+
+  <data name="Main.Player.Title" xml:space="preserve"><value> Файл: выбрать кадр — portable mpv </value></data>
+  <data name="Main.Sound" xml:space="preserve"><value>Звук</value></data>
+  <data name="Main.PreviousFrame" xml:space="preserve"><value>◀ кадр</value></data>
+  <data name="Main.NextFrame" xml:space="preserve"><value>кадр ▶</value></data>
+  <data name="Main.ChooseFrame" xml:space="preserve"><value>ВЫБРАТЬ ЭТОТ КАДР</value></data>
+  <data name="Main.Player.CoarseStepNone" xml:space="preserve"><value>Крупный шаг: —</value></data>
+  <data name="Main.Player.CoarseStep" xml:space="preserve"><value>Крупный шаг: {0:0} с</value></data>
+  <data name="Main.Player.SelectFile" xml:space="preserve"><value>Выберите видеофайл.</value></data>
+  <data name="Main.Player.Loading" xml:space="preserve"><value>Запуск portable mpv...</value></data>
+  <data name="Main.Player.Ready" xml:space="preserve"><value>Готово — portable mpv</value></data>
+  <data name="Main.Player.Unavailable" xml:space="preserve"><value>Предпросмотр недоступен</value></data>
+  <data name="Main.Selected.None" xml:space="preserve"><value>Кадр не выбран</value></data>
+  <data name="Main.Selected.Instruction" xml:space="preserve"><value>Остановите видео на нужном месте и нажмите «Выбрать этот кадр».</value></data>
+  <data name="Main.Selected.Value" xml:space="preserve"><value>Выбрано: {0}</value></data>
+  <data name="Main.Selected.Verified" xml:space="preserve"><value>Это контрольный JPEG FFmpeg. Именно этот кадр будет встроен как обложка.</value></data>
+
+  <data name="Main.Slice.Title" xml:space="preserve"><value> Обрезка ролика (необязательно) </value></data>
+  <data name="Main.Slice.SetStart" xml:space="preserve"><value>УСТ. СТАРТ</value></data>
+  <data name="Main.Slice.SetEnd" xml:space="preserve"><value>УСТ. ФИНИШ</value></data>
+  <data name="Main.Slice.Fast" xml:space="preserve"><value>Быстро (stream copy; граница зависит от ключевых кадров)</value></data>
+  <data name="Main.Slice.Exact" xml:space="preserve"><value>Точно (перекодирование H.264/AAC)</value></data>
+  <data name="Main.Slice.Clear" xml:space="preserve"><value>Сбросить точки</value></data>
+  <data name="Main.Hint" xml:space="preserve"><value>← / → — кадры    Shift+← / Shift+→ — крупный шаг    Ctrl+Enter — выбрать кадр    Space — Play/Pause    Enter — Старт    Esc — Отмена.</value></data>
+
+  <data name="Dialog.VideoFilter" xml:space="preserve"><value>Видео и медиаконтейнеры|*.mp4;*.m4v;*.mkv;*.mov;*.avi;*.wmv;*.asf;*.flv;*.f4v;*.webm;*.mpeg;*.mpg;*.mpe;*.vob;*.ts;*.mts;*.m2ts;*.3gp;*.3g2;*.ogv;*.ogm;*.dv;*.mxf|Все файлы (проверит ffprobe)|*.*</value></data>
+  <data name="Dialog.ImageFilter" xml:space="preserve"><value>Изображения|*.jpg;*.jpeg;*.png;*.webp;*.bmp|Все файлы|*.*</value></data>
+
+  <data name="About.Title" xml:space="preserve"><value>О программе BL Video Forge</value></data>
+  <data name="About.Subtitle" xml:space="preserve"><value>Обложки · Ремонт · Конвертация · Обрезка</value></data>
+  <data name="About.Author" xml:space="preserve"><value>Автор и разработчик: {0}</value></data>
+  <data name="About.Version" xml:space="preserve"><value>Версия {0}, {1}</value></data>
+  <data name="About.Copyright" xml:space="preserve"><value>© {0} {1}. Лицензия MIT.</value></data>
+  <data name="About.Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="About.FeaturesHeading" xml:space="preserve"><value>ВОЗМОЖНОСТИ</value></data>
+  <data name="About.Feature1" xml:space="preserve"><value>Обложка из выбранного кадра или внешнего изображения JPG, JPEG, PNG, WEBP и BMP.</value></data>
+  <data name="About.Feature2" xml:space="preserve"><value>Встроенный portable mpv-плеер, покадровая навигация и точный таймкод.</value></data>
+  <data name="About.Feature3" xml:space="preserve"><value>Каскад совместимости: обычная обработка, remux без потери качества, затем необязательный transcode.</value></data>
+  <data name="About.Feature4" xml:space="preserve"><value>Совместимый MP4: libx264, yuv420p, CRF 19, preset medium, AAC 192 кбит/с и faststart.</value></data>
+  <data name="About.Feature5" xml:space="preserve"><value>Быстрая обрезка stream copy и точная обрезка с перекодированием.</value></data>
+  <data name="About.Feature6" xml:space="preserve"><value>Рекурсивная пакетная обработка с прогрессом, журналом и отчётом об ошибках.</value></data>
+  <data name="About.Feature7" xml:space="preserve"><value>Динамическая проверка возможностей установленной сборки FFmpeg/ffprobe.</value></data>
+  <data name="About.Feature8" xml:space="preserve"><value>Проверка результата до замены исходника и очистка всех временных файлов.</value></data>
+  <data name="About.Feature9" xml:space="preserve"><value>MOV, другие нормализуемые контейнеры и обрезанные ролики сохраняются отдельными MP4.</value></data>
+  <data name="About.HotkeysHeading" xml:space="preserve"><value>ГОРЯЧИЕ КЛАВИШИ</value></data>
+  <data name="About.Hotkey1" xml:space="preserve"><value>← / →   Предыдущий / следующий кадр</value></data>
+  <data name="About.Hotkey2" xml:space="preserve"><value>Shift + ← / Shift + →   Крупный шаг</value></data>
+  <data name="About.Hotkey3" xml:space="preserve"><value>Ctrl + Enter   Выбрать текущий кадр</value></data>
+  <data name="About.Hotkey4" xml:space="preserve"><value>Space   Воспроизведение / пауза</value></data>
+  <data name="About.Hotkey5" xml:space="preserve"><value>Enter   Начать обработку</value></data>
+  <data name="About.Hotkey6" xml:space="preserve"><value>Esc   Отменить текущую операцию</value></data>
+  <data name="About.ComponentsHeading" xml:space="preserve"><value>КОМПОНЕНТЫ</value></data>
+  <data name="About.ComponentsText" xml:space="preserve"><value>{0} использует FFmpeg, ffprobe и portable mpv. Это самостоятельные сторонние проекты, распространяемые на условиях собственных лицензий.</value></data>
+
+  <data name="Fatal.Title" xml:space="preserve"><value>Ошибка запуска BL Video Forge</value></data>
+  <data name="Fatal.Body" xml:space="preserve"><value>BL Video Forge не запустился.&#13;&#10;&#13;&#10;{0}&#13;&#10;&#13;&#10;Подробности записаны в:&#13;&#10;{1}</value></data>
+</root>
